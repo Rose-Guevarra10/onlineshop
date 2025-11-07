@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,50 +46,141 @@
       font-size: 1.1rem;
       color: #444;
     }
-    button {background: #ff66a3;border: none;padding: 10px 16px;border-radius: 12px;color: #fff;cursor: pointer;font-size: 1rem;transition: 0.3s;}
-.btn-group {display:flex;gap:10px;justify-content:center;margin-top:10px;}
-.cart-btn {background:#ff66a3;}
-.cart-btn:hover {background:#e0558e;}
-.buy-btn {background:#ffcc5c;}
-.buy-btn:hover {background:#e0b24f;}
-    button:hover {
-      background: #e0558e;
+    button {
+      background: #ff66a3;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
     }
-  .product:hover { transform: scale(1.03); transition: 0.3s; }
-button:hover { transform: scale(1.05); }
-</style>
+    .btn-group {
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin-top:10px;
+    }
+    .cart-btn {background:#ff66a3;}
+    .cart-btn:hover {background:#e0558e;}
+    .buy-btn {background:#ffcc5c;}
+    .buy-btn:hover {background:#e0b24f;}
+    .product:hover { transform: scale(1.03); transition: 0.3s; }
+    button:hover { transform: scale(1.05); }
+
+    /* Notification style */
+    .notification {
+      display: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #ff66a3;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      z-index: 9999;
+      animation: fadein 0.3s, fadeout 0.3s 1.7s;
+    }
+    @keyframes fadein {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeout {
+      from {opacity: 1; transform: translateY(0);}
+      to {opacity: 0; transform: translateY(-10px);}
+    }
+  </style>
 </head>
-<body><header>🌸 Peachy Clips Corner🌸</header><div style="padding:15px;">
+<body>
+
+<header>🌸 Peachy Clips Corner🌸</header>
+
+<div style="padding:15px;">
   <input type="text" id="searchBar" placeholder="Search products..." style="width:90%; max-width:400px; padding:10px; border-radius:12px; border:2px solid #ff99c8; font-size:1rem;">
-</div><div style="background:#ffccdf; padding:15px; margin:15px auto; width:90%; border-radius:16px; box-shadow:0 3px 8px rgba(0,0,0,0.1);">
+</div>
+
+<div style="background:#ffccdf; padding:15px; margin:15px auto; width:90%; border-radius:16px; box-shadow:0 3px 8px rgba(0,0,0,0.1);">
   <strong>🎀 PROMO:</strong> Add to Cart 2 items, get <strong>₱20 OFF</strong>!
-</div><div class="container">  <div class="product">
+</div>
+
+<div class="container">
+
+  <div class="product">
     <img src="cute1.png" alt="Product Image 1">
     <h3>Pink Set Hair Clips </h3>
     <p>₱ 299</p>
-    <div class="btn-group"><button class="cart-btn">Add to Cart</button><button class="buy-btn">Buy</button></div>
-  </div>  <div class="product">
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product">
     <img src="cute2.png" alt="Product Image 2">
     <h3>Black and White Star Hair Clip</h3>
     <p>₱ 105</p>
-    <div class="btn-group"><button class="cart-btn">Add to Cart</button><button class="buy-btn">Buy</button></div>
-  </div>  <div class="product">
+    <div class="btn-group">
+      <button class="cart-btn">Add to Cart</button>
+      
+    </div>
+  </div>
+
+  <div class="product">
     <img src="cute3.png" alt="Product Image 3">
-    <h3> 6 pcs pink hair clips (set)</h3>
+    <h3>6 pcs pink hair clips (set)</h3>
     <p>₱215</p>
-    <div class="btn-group"><button class="cart-btn">Add to Cart</button><button class="buy-btn">Buy</button></div>
-  </div>  <div class="product">
+    <div class="btn-group">
+      <button class="cart-btn">Add to Cart</button>
+      
+    </div>
+  </div>
+
+  <div class="product">
     <img src="cute4.png" alt="Product Image 4">
     <h3>Moon Hair Clips with Iridescent Star Beads</h3>
     <p>₱99</p>
-    <div class="btn-group"><button class="cart-btn">Add to Cart</button><button class="buy-btn">Buy</button></div>
-  </div>  <div class="product">
+    <div class="btn-group">
+      <button class="cart-btn">Add to Cart</button>
+      
+    </div>
+  </div>
+
+  <div class="product">
     <img src="cute5.png" alt="Product Image 5">
     <h3>Y2K Hair Clip</h3>
     <p>₱85</p>
-    <div class="btn-group"><button class="cart-btn">Add to Cart</button><button class="buy-btn">Buy</button></div>
-  </div></div><footer style="background:#ffb3d9; padding:15px; margin-top:30px; color:#fff; font-size:1rem; box-shadow:0 -3px 6px rgba(0,0,0,0.1);">
+    <div class="btn-group">
+      <button class="cart-btn">Add to Cart</button>
+      
+    </div>
+  </div>
+
+</div>
+
+<!-- Notification -->
+<div id="notification" class="notification">🌸 Added to cart! 🌸</div>
+
+<footer style="background:#ffb3d9; padding:15px; margin-top:30px; color:#fff; font-size:1rem; box-shadow:0 -3px 6px rgba(0,0,0,0.1);">
   <p>🌸 Thank you for visiting Rose's Online Shop 🌸</p>
   <p>Follow us on Facebook & Instagram for more cute items!</p>
-</footer></body>
+</footer>
+
+<script>
+function addToCart() {
+  const notification = document.getElementById('notification');
+  notification.style.display = 'block';
+
+  // Hide after 2 seconds
+  setTimeout(() => {
+    notification.style.display = 'none';
+  }, 2000);
+}
+
+// Attach click event to all Add to Cart buttons
+document.querySelectorAll('.cart-btn, .product > button').forEach(btn => {
+  btn.addEventListener('click', addToCart);
+});
+</script>
+
+</body>
 </html>
